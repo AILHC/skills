@@ -1,7 +1,10 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: 仅在用户明确调用时，使用并行子代理从仓库规范与需求规格两个维度审查代码差异。
+disable-model-invocation: true
 ---
+
+仅在用户明确调用 `$code-review` 时使用本技能。
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 

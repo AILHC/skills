@@ -1,9 +1,12 @@
 ---
 name: wizard
-description: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.
+description: 仅在用户明确调用时，为必须由人完成的配置、部署或迁移步骤生成交互式命令行向导。
+disable-model-invocation: true
 ---
 
 # Wizard
+
+仅在用户明确调用 `$wizard` 时使用本技能；只处理需要人完成、无法由 Agent（智能体）自行完成的步骤。
 
 A **wizard** is a bash script that walks a human, step by step, through a manual procedure that's tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (`.env`, GitHub secrets), confirms at every stage, and shows how many stages are left. It might configure third-party services, run a one-off migration, or move the project from one state to another.
 

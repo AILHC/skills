@@ -1,9 +1,12 @@
 ---
 name: prototype
-description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+description: 仅在用户明确调用时，开发用于验证状态、逻辑或界面设计问题的原型。
+disable-model-invocation: true
 ---
 
 # Prototype
+
+仅在用户明确调用 `$prototype` 时使用本技能。
 
 A prototype is **throwaway code that answers a question**. The question decides the shape.
 

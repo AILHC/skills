@@ -1,7 +1,10 @@
 ---
 name: research
-description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
+description: 仅在用户明确调用时，派后台子代理调查一手资料，并在仓库中留下带引用的研究文档。
+disable-model-invocation: true
 ---
+
+仅在用户明确调用 `$research` 时使用本技能。
 
 Spin up a **background agent** to do the research, so you keep working while it reads.
 
