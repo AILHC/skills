@@ -8,11 +8,15 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 ## Steps
 
-1. Call the Skill tool with `writing-for-agents` for the writing style guide.
+1. Load `writing-for-agents` with the host's skill mechanism, or read its `SKILL.md` when no dedicated loader is available.
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
+2. Fix the review scope: the session the user names, or the current one by default, and the question or time range to review. Use the current context to understand the task and identify claims to check. Record what coverage can actually be verified; memory, record counts and the absence of a compaction marker do not prove that the context contains the whole session.
 
-3. Look for candidates for improvement in these categories.
+3. Fill evidence gaps on demand. When the supplied material reliably covers the scope and raises no unresolved factual question, proceed with zero history reads. Otherwise read the ranges needed to check the conclusions, following [Session evidence](references/session-evidence.md) for source selection, the reading CLI, pagination and missing evidence. Keep unverifiable coverage unknown. An explicit request for the full session requires checking full coverage, including earlier segments, rather than treating a finished page as a finished session.
+
+4. Reconcile the timeline before judging the run. Distinguish human instructions and authorization, injected or quoted material, agent claims and tool results. Check what was authorized at the time of each action, and which results were actually observed. Started work, an interrupted command and a passing subset of checks each retain their own status. Review long evidence in bounded pages, keeping a source index of reviewed ranges and unresolved questions; reuse the same snapshot's evidence rather than relying only on another summary.
+
+5. Look for candidates for improvement in these categories.
 
 - **Navigation**: how easy was it for the agent to find the right files? Are there hidden dependencies between files? Would a **navigation pointer** make it easier? _Use when_ the session took a long time to find a piece of information.
 - **Automated checks**: are there automated checks that could catch errors the agent made? Linting, typing, tests, filesystem linters? Read the repo's own check command first (its `package.json`/build-tool `lint`/`check` scripts, its CI workflow), so a check that already exists but sits unwired or silently broken is the finding, not a reinvention. A repo with no **guardrail** (no pre-commit hook and no CI job running its lint/typecheck/test command) is itself a finding: an un-linted repo is a standing missed opportunity, not a neutral default. _Use when_ the agent made a mistake an automated check could have caught, or the repo has no guardrail at all.
@@ -22,7 +26,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 - **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
 - **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
 
-4. Present these candidates to the user, in order of severity.
+6. Present the candidates in order of severity, with the specific session evidence and proposed environment change for each. State the review scope, what was actually reviewed and any gaps that limit a conclusion. Separate completion of the retrospective report, proposed candidates and any separately authorized implementation; proposing a candidate does not implement it.
 
 ## Reference
 

@@ -1,8 +1,8 @@
 ## What it does
 
-`retro` looks back over a coding [session](https://www.aihero.dev/ai-coding-dictionary/session) and suggests improvements to the agent's **[environment](https://www.aihero.dev/ai-coding-dictionary/environment)**, so the next run goes better. It reads the session's own record (the current one by default, or one you point it at in the session logs). It finds the moments where the agent struggled, and gives you a list of candidate fixes, most severe first.
+`retro` looks back over a coding [session](https://www.aihero.dev/ai-coding-dictionary/session) and suggests improvements to the agent's **[environment](https://www.aihero.dev/ai-coding-dictionary/environment)**, so the next run goes better. It uses the current context to understand the work and reads original records when a conclusion needs more evidence. Reliable coverage and no unresolved factual question can mean zero history reads; unknown coverage stays unknown.
 
-It changes the environment, not the code. Take the bug the agent shipped, the file it needed twenty [tool calls](https://www.aihero.dev/ai-coding-dictionary/tool-call) to find, or the rule the reviewer missed. `retro` does not fix any of them directly. It asks what in the repo let them happen, and proposes the check, pointer, or standard that prevents them next time. It also only proposes. Nothing changes until you pick a candidate.
+Take the bug the agent shipped, the file it needed twenty [tool calls](https://www.aihero.dev/ai-coding-dictionary/tool-call) to find, or the rule the reviewer missed. `retro` asks what in the repo let them happen, and proposes the check, pointer, or standard that prevents them next time. The report, its candidates and any later implementation have separate completion states. A retrospective proposes changes; it does not apply them automatically.
 
 ## When to reach for it
 
@@ -26,7 +26,22 @@ Each candidate belongs to one category, and the category decides where the fix g
 
 The leading idea is that standards belong to the **reviewer**, not the implementer. The implementing agent has the most context pressure, because it explores, writes code, and debugs failures. The reviewing agent gets a diff and nothing else. So a new rule goes where there is room to apply it, which is review. It never goes in [AGENTS.md](https://www.aihero.dev/ai-coding-dictionary/agents-md), which loads into every session's [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) whether it is relevant or not.
 
-Before `retro` writes any rule, it classifies the violation. A **mechanical** violation (a banned API, an import shape, a file-location rule) gets a deterministic check, because a check can fail and a sentence in a standards file can't. Only real judgement calls, which no linter can enforce, become prose. If the repo has no guardrail at all (no pre-commit hook, and no CI job that runs lint, typecheck, and tests), `retro` reports that as a finding of its own.
+When proposing a fix, `retro` classifies the violation. A **mechanical** violation (a banned API, an import shape, a file-location rule) calls for a deterministic check, because a check can fail and a sentence in a standards file can't. Only real judgement calls, which no linter can enforce, call for prose. If the repo has no guardrail at all (no pre-commit hook, and no CI job that runs lint, typecheck, and tests), `retro` reports that as a finding of its own.
+
+## Evidence on demand
+
+The session is current by default; you can name a previous session or a narrower question. The reading scope follows the evidence needed for the review:
+
+| Situation | What happens |
+| --- | --- |
+| The supplied material reliably covers the scope and facts are settled | The review uses it without reading history again. |
+| A decision, authorization or result is missing or uncertain | The agent reads the relevant original records and their surroundings. |
+| You request the full session | The agent checks full coverage across pages and earlier segments, and names anything unavailable. |
+| A source or field cannot be recovered | The report states the gap and limits the affected conclusion. |
+
+Codex and Antigravity records can be read through `session-source history`, using an identified session and a source root or transcript path. This probes the existing native channel and falls back to original files where needed. Pages share a fixed snapshot and carry source references; a large field can be read in parts. Finding a position in a large or compressed file can require a sequential scan, but that is different from sending the whole history to the model.
+
+The timeline separates human instructions, injected or quoted material, agent claims and tool results. "Started", "interrupted" and "these tests passed" each keep their own meaning. A page ending does not prove that the full session was delivered, and delivery does not prove that every field was reviewed. Credentials and internal reasoning stay out of the review output.
 
 ## Common questions
 
@@ -40,11 +55,15 @@ Partly, and this is its weakest spot. It can remove prose: no-ops in steering fi
 
 **Won't it just invent generic advice to fill its categories?**
 
-This is the strongest criticism of it. One user found that "once the job is finished, the AI tends to forget the struggles from the middle of the session and invents generic advice to satisfy the retro categories." Every candidate must come from the session's own record, so the advice is specific to that session. This has a cost as well as a benefit. It rarely invents something irrelevant, but it can give too much weight to whatever this one session was about. Discard any candidate you can't trace to a specific moment. Treat the severity order as a first draft too, because a quiet, expensive mistake can rank below a loud, cheap one.
+Every candidate needs a specific moment in the supplied evidence or the original session record. A remembered summary can suggest a question, but an unresolved factual claim needs a source check or an explicit qualification. The report names the scope actually reviewed and any gaps. Discard candidates you cannot trace to that evidence; treat the severity order as a first draft too, because a quiet, expensive mistake can rank below a loud, cheap one.
 
 **My session is long. Run it now, or start fresh?**
 
-By default it reviews the current session. That is the best case, because the struggles are still in the context window. If the session has already moved out of the [smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone), [clear](https://www.aihero.dev/ai-coding-dictionary/clearing) it, and point a fresh `/retro` at the previous session in the session logs.
+You can review it in the current session and read missing evidence in bounded pages. A long context window does not prove that every earlier record is still present. If you start fresh, identify the previous session and its source; the review then uses the same evidence rules. Read ranges already covered by a verified snapshot once, and keep an index of sources and open questions as you continue.
+
+**Does a full-session request mean every page, even if the agent already remembers the result?**
+
+It means checking coverage of the full requested session and reviewing the accessible records, including large fields and necessary earlier segments. Memory alone cannot establish that coverage. Missing parents, truncated fields and unavailable reading capabilities stay visible in the report. Finishing a keyword search or receiving an empty page is not a full-session review.
 
 **The agent keeps making the same mistake. Should I add a line to `CLAUDE.md`?**
 
@@ -61,6 +80,9 @@ The input is different. [improve-codebase-architecture](https://aihero.dev/skill
 ## It's working if
 
 - Every candidate points back to a specific moment in the session, not a generic best practice.
+- The report identifies the reviewed scope, remaining evidence gaps and whether full coverage was established.
+- Human authorization and observed tool results are distinguished from injected text and the agent's own claims.
+- A completed report, proposed candidates and implemented changes have separate statuses.
 - Repeat mistakes turn into failing checks, and your `AGENTS.md` gets shorter over time, not longer.
 - If a check already existed but was not connected, the finding is to connect it, not a proposal to build a new one.
 - The next session on the same kind of task finds what it needs faster.
