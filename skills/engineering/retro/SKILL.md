@@ -8,7 +8,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 ## Steps
 
-1. Load `writing-for-agents` with the host's skill mechanism, or read its `SKILL.md` when no dedicated loader is available.
+1. Load `writing-for-agents` for its steering file style guide with the host's skill mechanism, or read its `SKILL.md` when no dedicated loader is available.
 
 2. Fix the review scope: the session the user names, or the current one by default, and the question or time range to review. Use the current context to understand the task and identify claims to check. Record what coverage can actually be verified; memory, record counts and the absence of a compaction marker do not prove that the context contains the whole session.
 
