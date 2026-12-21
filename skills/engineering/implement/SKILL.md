@@ -12,6 +12,6 @@ Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, commit your work to the current branch.
+Once done, commit to the current branch if authorized. Otherwise leave the changes for review.
 
-For a two-axis review, invite the user to run `/code-review` with the starting commit. Continue authorized work independently. Commit approved fixes on top.
+For a two-axis review, invite the user to run `/code-review` with the starting commit. Continue authorized work independently. Commit approved fixes on top only within the existing commit authorization.

@@ -114,7 +114,7 @@ npx skills@latest update <name>
 
 </canonical-block>
 
-`skills@latest` is the pinned spelling everywhere.
+Use `skills@latest` for normal installs. The README example for reproducing one skill at an exact commit is the exception. Pin the installer to `skills@1.10.1` in that example.
 
 ## The two routes are exclusive
 

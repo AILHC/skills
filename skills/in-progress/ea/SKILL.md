@@ -25,7 +25,7 @@ These four skills require the user to invoke each one explicitly. Suggest the ap
 
 ## Remember
 
-Keep your memory in a **wiki**: a folder of interlinked markdown pages that outlives this session. Knowledge that lives only in your context is lost at compaction; the wiki is how it reaches the next session. Look for a shared wiki first, one the user or other agents already keep, and write your pages into it, following its conventions where they differ from the ones below. Only if there is none, agree a location with the user before the first write.
+Keep your memory in a **wiki**: a folder of interlinked markdown pages that outlives this session. Knowledge that lives only in your context is lost at compaction; the wiki is how it reaches the next session. Use an existing shared wiki only within the authorized read and write scope. Follow its conventions and record only material cleared for that audience. Keep read-only tasks read-only. Only if there is none, agree a location with the user before the first write.
 
 - `index.md` lists every page with a link and a one-line summary, grouped by category.
 - Each other page covers one thing: a decision, a recurring problem, a subsystem, a user preference. Link related pages to each other.

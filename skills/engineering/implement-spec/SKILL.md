@@ -24,10 +24,10 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
+3. Create the integration branch. If authorized to open a PR and the tracker or user calls for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
-   - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
+   - confirms its worktree is based on the integration branch before starting, and reports any divergence without discarding work;
    - calls the Skill tool with `tdd` to build the ticket;
    - merges the integration branch tip into its own branch before reporting done
 
@@ -37,6 +37,6 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 7. Once all tickets are complete, invite the user to run `/code-review` on the integration branch with its starting commit. If review is required, wait for the report before marking the work ready. Fix confirmed issues within scope in a single fresh **implementer subagent**.
 
-8. If a draft PR exists, rewrite its body (keeping the closing references), include any available review reports and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+8. Report the integration branch. Within the existing authorization, update a draft PR body, preserving closing references. Include only review findings cleared for that audience. Mark it ready only if authorized and required checks have passed. Without a PR, close tickets only within the authorized scope. Report any pending actions.
 
-9. Clean up all **implementer subagent** worktrees.
+9. Remove only authorized, clean worktrees created for this run after confirming their work is preserved.
