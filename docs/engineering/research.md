@@ -70,4 +70,4 @@ Wayfinder can delegate ordinary research in parallel. If you want this dedicated
 
 ## Where it fits
 
-Use the research file as input to planning or specification work. [Wayfinder](https://aihero.dev/skills-wayfinder) can suggest this workflow. You invoke it yourself.
+`research` is a **reach-for-it-anytime standalone**. Invoke it explicitly to gather evidence for [wayfinder](https://aihero.dev/skills-wayfinder) decisions or [to-spec](https://aihero.dev/skills-to-spec) requirements. See [ask-matt](https://aihero.dev/skills-ask-matt) for the full map.

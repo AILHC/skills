@@ -60,7 +60,7 @@ It can be, if you prototype questions you could have answered by talking, or let
 
 ## Where it fits
 
-`prototype` is a **reach-for-it-anytime standalone**: you use it to settle one design question, then go back to your work. Another skill also runs it.
+`prototype` is a **reach-for-it-anytime standalone**. Invoke it explicitly to settle one design question, then return to your work.
 
 A [wayfinder](https://aihero.dev/skills-wayfinder) prototype ticket can link to the artifact you build with this skill.
 
