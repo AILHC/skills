@@ -54,7 +54,7 @@ The agent that writes a wizard never runs it end to end, because the script open
 
 ## Common questions
 
-**Do my API keys end up in the model's context?**
+**Do my API keys end up in the [model](https://www.aihero.dev/ai-coding-dictionary/model)'s context?**
 
 No. The agent writes a script; it doesn't run it. You run the script yourself, and it captures the key with hidden terminal entry and writes it straight to `.env` or `gh secret`. The wizard is a CLI, and the model is not connected to it. This holds only for values the wizard captures at runtime. If you paste a key into the chat while scoping the procedure, it's in the [context](https://www.aihero.dev/ai-coding-dictionary/context) like any other pasted text.
 
