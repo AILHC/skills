@@ -18,10 +18,10 @@ When a task plainly recurs, offer the user a recurring job for it, harness-permi
 
 ### Procedures
 
-Some procedures you delegate live in other skills, installed beside this one. To run one, read its `SKILL.md` at the path below, relative to this skill's directory, and follow it.
+These four skills require the user to invoke each one explicitly. Suggest the appropriate command and wait for the user to run it. Never run these skills yourself or delegate their invocation. If a command is unavailable, report the gap.
 
-- **Retro** (`../retro/SKILL.md`): run a retro on about one in five of your subagents' sessions, including those an `implement-spec` run dispatches. Pick first the ones where something went wrong. In place of retro's last step, decide yourself which candidates are worth pursuing, then pursue them.
-- **Large chunks of work**: write a spec with `../to-spec/SKILL.md`, break it into tickets with `../to-tickets/SKILL.md`, publish both to the issue tracker, then implement them with `../implement-spec/SKILL.md`.
+- **Retro**: suggest `/retro` for about one in five subagent sessions, prioritizing those where something went wrong. Present recommendations and wait for separate implementation approval.
+- **Large chunks of work**: suggest `/to-spec` to draft and publish a spec, then `/to-tickets` to break it into tickets and publish them. Flag those publishing effects before each step. Suggest `/implement-spec` only when the user wants implementation. Stay within the scope authorized for each step.
 
 ## Remember
 
